@@ -1,0 +1,41 @@
+name: 'Setup Dagger CLI'
+description: 'Download and cache Dagger CLI'
+inputs:
+  version:
+    description: 'Dagger version to install'
+    required: false
+    default: 'latest'
+  cache-path:
+    description: 'Cache directory path'
+    required: false
+    default: '/opt/hostedtoolcache/dagger'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Generate cache key
+      id: cache-key
+      shell: bash
+      run: echo "key=dagger-cli-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}" >> $GITHUB_OUTPUT
+
+    - name: Restore Dagger from cache
+      id: cache-restore
+      uses: actions/cache@v4
+      with:
+        path: ${{ inputs.cache-path }}
+        key: ${{ steps.cache-key.outputs.key }}
+
+    - name: Download Dagger CLI
+      if: steps.cache-restore.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        curl -fsSL https://dl.dagger.io/dagger/install.sh | sh
+      env:
+        BIN_DIR: ${{ inputs.cache-path }}/bin
+        DAGGER_VERSION: ${{ inputs.version }}
+
+    - name: Add to PATH
+      shell: bash
+      run: |
+        echo "${{ inputs.cache-path }}/bin" >> $GITHUB_PATH
+        ${{ inputs.cache-path }}/bin/dagger version

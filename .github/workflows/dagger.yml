@@ -1,0 +1,32 @@
+name: Run Dagger
+
+on:
+  push:
+    branches: ['*']
+
+env:
+  REPOSITORY: ghcr.io/${{ github.repository }}
+
+jobs:
+  build-and-push-image:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Dagger
+        uses: ./.github/actions/setup-dagger
+        with:
+          version: 0.18.16
+      - name: Execute Dagger
+        id: dagger
+        run: |
+          dagger --progress plain call ci --repository "$REPOSITORY" --username "$USERNAME" --password env:GITHUB_TOKEN
+        env:
+          USERNAME: ${{ github.actor }}
