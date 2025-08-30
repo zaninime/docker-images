@@ -20,6 +20,7 @@
         buildInputs =
           [dagger.packages.${system}.dagger]
           ++ (with pkgs; [
+            go
             docker-client
           ]);
       };

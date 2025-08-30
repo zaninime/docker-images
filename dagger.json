@@ -4,5 +4,22 @@
   "sdk": {
     "source": "go"
   },
+  "dependencies": [
+    {
+      "name": "apko",
+      "source": "github.com/opopops/daggerverse/apko@apko/v1.16.8",
+      "pin": "1d6e7f2a48bf43470c8421cc3f5d4fd7b12fdcee"
+    },
+    {
+      "name": "go",
+      "source": "github.com/shykes/x/go@go/v0.1.0",
+      "pin": "110ce669fb10224d2feb40a259b6d5d7f9c311db"
+    },
+    {
+      "name": "melange",
+      "source": "github.com/opopops/daggerverse/melange@melange/v1.9.4",
+      "pin": "b352411e8b8d0b5e2705e1f5e3db386fc35b5805"
+    }
+  ],
   "source": "dagger"
 }
